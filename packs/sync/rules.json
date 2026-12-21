@@ -1,0 +1,29 @@
+{
+  "pack": "sync",
+  "rules": [
+    {
+      "id": "SYNC-CLOCK-LWW-001",
+      "policy": "Lamport clock dominates; lexicographic device_id breaks ties; delete wins exact ties.",
+      "source_url": "https://en.wikipedia.org/wiki/Lamport_timestamp",
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "SYNC-IDEMPOTENCY-002",
+      "policy": "Duplicate mutation_id values are no-ops and do not re-invoke persistence hooks.",
+      "source_url": "https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header",
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "SYNC-TOMBSTONE-003",
+      "policy": "Tombstones stay until min_safe_clock advances strictly past record.lamport.",
+      "source_url": "https://crdt.tech/glossary",
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "SYNC-ROLLBACK-004",
+      "policy": "Persist hook runs before in-memory commit; errors roll back and propagate explicitly.",
+      "source_url": "https://doc.rust-lang.org/std/result/enum.Result.html",
+      "checked_on": "2026-12-21"
+    }
+  ]
+}
