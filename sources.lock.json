@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "sync": {
+      "path": "packs/sync/rules.json",
+      "checked_on": "2026-12-21"
+    }
+  }
+}

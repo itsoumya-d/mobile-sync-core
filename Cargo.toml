@@ -1,0 +1,6 @@
+[package]
+name = "mobile-sync-core"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency cross-platform offline sync and conflict-resolution core for mobile clients"
+license = "MIT"
