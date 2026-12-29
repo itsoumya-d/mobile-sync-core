@@ -1,6 +1,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 
+pub mod delta_crdt;
 pub mod field_form_outbox;
 
 pub const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
