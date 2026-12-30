@@ -42,6 +42,16 @@ cargo test --test delta_crdt -- --nocapture
 
 Measured by `crdt_aci_properties_and_delta_byte_savings` on a 100-record state after 1 edit: full snapshot wire size **`5,733 bytes`** -> delta wire size **`100 bytes`** (`57.3x` smaller, `98.3%` reduction). Limits: uses LWW whole-record conflict resolution rather than character-level text CRDTs or encrypted transport framing.
 
+## Cross-Platform Plugin Bridge & Health Check (`src/platform_bridge_health.rs`)
+
+`evaluate_platform_bridge_health(contract, reports, probe)` verifies that Flutter/Dart, iOS (Swift), and Android (Kotlin) adapters share the same plugin contract version, required methods, and `SyncStore::state_fingerprint()`, while enforcing p95 frame-time, crash-free rate, and sync-lag budgets with an injectable fail-closed platform probe.
+
+```bash
+cargo test --test platform_bridge_health -- --nocapture
+```
+
+Measured on the 10-case fixed eval suite (`tests/platform_bridge_health.rs`): naive pass-through check **`3 / 10`** -> `evaluate_platform_bridge_health` **`10 / 10`** (`7 / 7` tests passing, zero external dependencies). Limits: evaluates reported telemetry snapshots and adapter metadata; does not invoke live Flutter `MethodChannel`, Xcode, or Gradle builds directly.
+
 ## Limits
 
 - Pure in-memory engine with a pre-mutation `persist_hook`; UniFFI codegen, SQLite persistence bindings, encryption-at-rest, and network transport layers are not included yet.
