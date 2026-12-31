@@ -4,6 +4,7 @@ use std::fmt;
 pub mod delta_crdt;
 pub mod field_form_outbox;
 pub mod platform_bridge_health;
+pub mod verify_repair;
 
 pub const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
 pub const MAX_ID_LEN: usize = 128;
