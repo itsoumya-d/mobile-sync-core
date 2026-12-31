@@ -55,3 +55,25 @@ Measured on the 10-case fixed eval suite (`tests/platform_bridge_health.rs`): na
 ## Limits
 
 - Pure in-memory engine with a pre-mutation `persist_hook`; UniFFI codegen, SQLite persistence bindings, encryption-at-rest, and network transport layers are not included yet.
+
+## Verify-and-Repair Loop (`src/verify_repair.rs`)
+
+Scores any `ApplyOutcome` from `0` to `100` against declarative `rubric.json` (`pass_threshold: 80`, `max_rounds: 3`), applies only mechanical fixes, appends one JSONL line per round to a ledger, and escalates non-mechanical faults (`duplicate_consistency`) to `human_issues` without mutating them.
+
+| Check ID | Weight | Mechanical | Rule |
+|---|---:|---|---|
+| `id_format` | 20 | Yes | `mutation_id`, `record.id`, `record.device_id` trimmed, non-blank, `<= 128` bytes |
+| `clock_monotonic` | 20 | Yes | `outcome.clock >= outcome.winner.lamport` |
+| `tombstone_empty_payload` | 20 | Yes | `deleted == true` requires empty `payload` |
+| `payload_size_bounds` | 20 | Yes | `payload.len() <= 65536` bytes (truncated on UTF-8 char boundary) |
+| `duplicate_consistency` | 20 | No | `!(duplicate && applied)` (escalated to human review; never auto-repaired) |
+
+```bash
+cargo test --test verify_repair -- --nocapture
+```
+
+Measured before -> after:
+- Mechanical fixture (untrimmed IDs, stale clock `2 < 10`, oversized tombstone payload): **`20 / 100` -> `100 / 100`** (`1` round, JSONL ledger line written).
+- Non-mechanical fixture (`duplicate=true, applied=true`): **`80 / 100` -> `80 / 100`** (left untouched, `human_issues=["duplicate_consistency"]`).
+
+Limits: parses the declarative flat check schema in `rubric.json` using Rust stdlib without arbitrary nested JSON expressions or automated resolution of state-machine conflicts.

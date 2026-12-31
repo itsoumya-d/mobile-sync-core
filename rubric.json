@@ -1,0 +1,11 @@
+{
+  "pass_threshold": 80,
+  "max_rounds": 3,
+  "checks": [
+    { "id": "id_format", "weight": 20, "mechanical": true },
+    { "id": "clock_monotonic", "weight": 20, "mechanical": true },
+    { "id": "tombstone_empty_payload", "weight": 20, "mechanical": true },
+    { "id": "payload_size_bounds", "weight": 20, "mechanical": true },
+    { "id": "duplicate_consistency", "weight": 20, "mechanical": false }
+  ]
+}
